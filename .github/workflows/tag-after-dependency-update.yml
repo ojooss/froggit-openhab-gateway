@@ -33,5 +33,7 @@ jobs:
             next="v${major}.${minor}.$((patch + 1))"
           fi
           echo "Tagging $next"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag -a "$next" -m "$next (automated dependency update)"
           git push origin "$next"
